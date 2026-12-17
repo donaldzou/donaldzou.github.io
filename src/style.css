@@ -1,0 +1,98 @@
+:root {
+  --accent: #0a84ff;
+  --heat-0: rgb(255 255 255 / .1);
+  --heat-1: #0e4429;
+  --heat-2: #006d32;
+  --heat-3: #26a641;
+  --heat-4: #39d353;
+  --text: #f5f5f7;
+  --muted: #a1a1a8;
+  --window: rgb(36 36 40 / .86);
+  --sheet: #1c1c1e;
+  --titlebar: rgb(60 60 66 / .6);
+  --panel: rgb(44 44 50 / .82);
+  --card: rgb(255 255 255 / .07);
+  --line: rgb(255 255 255 / .14);
+  color-scheme: dark;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", Roboto, sans-serif;
+}
+:root[data-theme="light"] {
+  --accent: #0066d6;
+  --heat-0: #e1e3e8;
+  --heat-1: #9be9a8;
+  --heat-2: #40c463;
+  --heat-3: #30a14e;
+  --heat-4: #216e39;
+  --text: #1d1d1f;
+  --muted: #62626a;
+  --window: rgb(250 250 252 / .9);
+  --sheet: #f5f5f7;
+  --titlebar: rgb(232 232 237 / .8);
+  --panel: rgb(246 246 248 / .85);
+  --card: #fff;
+  --line: rgb(0 0 0 / .12);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; }
+html { background: #000; }
+body { user-select: none; -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; }
+.wallpaper { position: fixed; inset: 0; z-index: -1; transition: background .4s; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app-icon { display: block; border-radius: 23%; overflow: hidden; box-shadow: 0 3px 8px rgb(0 0 0 / .3); background: #222; }
+.app-icon svg, .app-icon img { display: block; width: 100%; height: 100%; }
+.app-icon.about { background: linear-gradient(#5ac8fa, #0a66d6); }
+.app-icon.experience { background: linear-gradient(#d99a5b, #8a5222); }
+.app-icon.projects { background: linear-gradient(#64d2ff, #2a7de1); }
+.app-icon.terminal { background: linear-gradient(#4a4a4e, #141416); }
+.app-icon.settings { background: linear-gradient(#e5e5ea, #8e8e93); }
+.app-icon.github { background: linear-gradient(#3b4048, #101216); }
+.app-icon.linkedin { background: linear-gradient(#2489d8, #0a5396); }
+.app-icon.wgdashboard { background: #fff; }
+.app-icon.hitscounter { background: #2b2b2b; }
+.app-icon.hitscounter img { scale: 1.14; } /* crops the white margin in the logo file */
+
+/* Shared app content */
+.page { padding: 20px 24px; user-select: text; line-height: 1.5; }
+.page h1 { margin: 8px 0 0; font-size: 24px; }
+.page h2 { margin: 24px 0 8px; font-size: 14px; }
+.muted { color: var(--muted); }
+.button { display: inline-block; padding: 6px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: inherit; text-decoration: none; cursor: pointer; font-size: 13px; }
+.button.primary { background: var(--accent); border-color: transparent; color: #fff; }
+.card { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: inherit; text-decoration: none; }
+a.card:hover { border-color: var(--accent); }
+.search { width: 100%; margin-bottom: 14px; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: inherit; font-size: 16px; }
+.split { display: grid; grid-template-columns: 220px 1fr; min-height: 100%; }
+.sidebar { padding: 10px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.sidebar-title { margin: 4px 8px; font-size: 11px; font-weight: 700; color: var(--muted); }
+.sidebar button { display: flex; flex-direction: column; text-align: left; padding: 8px; border: 0; border-radius: 8px; background: none; color: inherit; cursor: pointer; }
+.sidebar button.active { background: var(--accent); color: #fff; }
+@media (max-width: 760px) {
+  .split { grid-template-columns: 1fr; align-content: start; }
+  .sidebar { border-right: 0; border-bottom: 1px solid var(--line); }
+}
+
+.level-0 { background: var(--heat-0); }
+.level-1 { background: var(--heat-1); }
+.level-2 { background: var(--heat-2); }
+.level-3 { background: var(--heat-3); }
+.level-4 { background: var(--heat-4); }
+.app-icon.contributions { background: linear-gradient(#22272e, #0d1117); }
+/* The widget and terminal are always dark, whatever the theme. */
+.widget-card, .terminal, .skyline-wallpaper { --heat-1: #0e4429; --heat-2: #006d32; --heat-3: #26a641; --heat-4: #39d353; }
+
+/* Transitions */
+.fade-enter-active, .fade-leave-active { transition: opacity .5s; }
+.fade-enter-from, .fade-leave-to { opacity: 0; }
+.window-enter-active, .window-leave-active { transition: opacity .22s, transform .28s cubic-bezier(.3, .8, .3, 1); }
+.window-enter-from, .window-leave-to { opacity: 0; transform: scale(.9); }
+/* v-show (minimize) sends the window toward the Dock. */
+.window-leave-to.minimized { transform: translateY(45vh) scale(.1); }
+.sheet-enter-active, .sheet-leave-active { transition: transform .32s cubic-bezier(.3, .8, .3, 1), opacity .32s; }
+.sheet-enter-from, .sheet-leave-to { transform: scale(.6) translateY(30%); opacity: 0; }
+.off { position: fixed; inset: 0; width: 100%; background: #000; border: 0; color: #333; font-size: 40px; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
