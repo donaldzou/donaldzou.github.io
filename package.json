@@ -1,0 +1,19 @@
+{
+  "name": "donaldzou.github.io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "contributions": "node scripts/fetch-contributions.mjs",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.187.0",
+    "vue": "^3.5.47"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.1.1",
+    "vite": "^8.4.4"
+  }
+}
